@@ -12,12 +12,30 @@
 - 풀이
   - 어쩌고저쩌고
 
-### 3. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/문제번호)
-- 푼 사람: 
-- 소요시간: 분
+### 3. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/135808)
+- 푼 사람: 이예슬
+- 소요시간: 15분
 - 아이디어: 
 - 풀이
-  - 어쩌고저쩌고
+ ```js
+function solution(k, m, score) {
+	// 최대이익을 얻기 위해 내림차순으로 정렬한다.
+  score.sort((a, b) => b - a);
+  let answer = 0;
+	//사과의 최저 점수에 해당하는 배열의 인덱스를 설정한다.
+	//한 상자에 들어가는 사과 중 마지막에 해당 하는 사과의 점수 
+  let idx = m - 1;
+	
+	// 사과 상자의 수만큼 반복을 한다. 사과 상자는 꽉 차 있어야 하므로 Math.floor 사용 
+  for (let i = 0; i < Math.floor(score.length / m); i++) {
+    // 사과의 최저 점수 * 갯수만큼 더해주기
+    answer += score[idx] * m;
+    idx += m;
+  }
+
+  return answer;
+}
+```
 
 ### 4. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/문제번호)
 - 푼 사람: 
@@ -94,9 +112,44 @@ console.log(solution(["AN", "CF", "MJ", "RT", "NA"], [5, 3, 2, 7, 5]));
 
 ```
 
-### 6. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/문제번호)
-- 푼 사람: 
-- 소요시간: 분
+### 6. [신고 결과 받기](https://school.programmers.co.kr/learn/courses/30/lessons/92334)
+- 푼 사람: 이예슬
+- 소요시간: 40분
 - 아이디어: 
 - 풀이
-  - 어쩌고저쩌고
+```js
+// Set, Map을 사용한 풀이
+function solution(id_list, report, k) {
+  let answer = [];
+
+  // 신고자들의 중복을 방지하기 위해 Set을 사용한다.
+  // '사용자 신고자'로 되어 있는 string을 분리하여 [사용자, 신고자]로 만들어준다.
+  let reports = [...new Set(report)].map((el) => el.split(" "));
+
+  // 신고 당한 사용자 id의 Map
+  let reportId = new Map();
+
+  // 신고 횟수 카운트
+  for ([, report] of reports) {
+    //이미 map에 있으면 1을 더해주고 없으면 1
+    reportId.set(report, reportId.get(report) + 1 || 1);
+  }
+
+  // 메일 발송 id Map
+  let mailId = new Map();
+
+  // 메일 발송 개수 카운트
+  for ([user, report] of reports) {
+    //신고 받은 횟수가 k보다 크거나 같을 경우 메일을 보낸다.
+    if (reportId.get(report) >= k) {
+      mailId.set(user, mailId.get(user) + 1 || 1);
+    }
+  }
+
+  // 메일을 받지 않는 경우 0으로 해준다.
+  answer = id_list.map((id) => mailId.get(id) || 0);
+
+  return answer;
+}
+
+```
