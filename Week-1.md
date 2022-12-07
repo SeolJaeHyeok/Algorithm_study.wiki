@@ -12,7 +12,7 @@
 - 풀이
   - 어쩌고저쩌고
 
-### 3. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/135808)
+### 3. [사과장수](https://school.programmers.co.kr/learn/courses/30/lessons/135808)
 - 푼 사람: 이예슬
 - 소요시간: 15분
 - 아이디어: 
