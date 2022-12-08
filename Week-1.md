@@ -64,13 +64,25 @@ function solution(k, m, score) {
 }
 ```
 
-### 4. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/문제번호)
+### 4. [푸드파이트 대회](https://school.programmers.co.kr/learn/courses/30/lessons/134240)
 
--   푼 사람:
--   소요시간: 분
--   아이디어:
+-   푼 사람: 설재혁
+-   소요시간: 15분
+-   아이디어: 단순 구현
 -   풀이
-    -   어쩌고저쩌고
+```javascript
+    function solution(food) {  
+    let str = ''; // 정답 문자열
+    const foods = food.slice(1); // 음식 개수 배열
+    
+    // 0을 기준으로 front와 behind의 음식의 수가 대칭을 이루기 때문에 front만 구하면 된다.
+    // 음식의 수를 2로 나눈 몫만큼 정답 문자열(front 부분)에 추가해 나간다.
+    foods.forEach((_, i) => str += String(i + 1).repeat(Math.floor(foods[i] / 2)))
+    
+    // 0을 기준으로 behind는 front 문자열을 뒤집은 것과 같으므로 아래와 같이 출력해 준다.
+    return str + '0' + str.split('').reverse().join('');
+}
+``` 
 
 ### 5.[성격 유형 검사하기](https://school.programmers.co.kr/learn/courses/30/lessons/118666)
 
