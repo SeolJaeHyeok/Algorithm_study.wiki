@@ -68,7 +68,7 @@ function solution(k, m, score) {
 
 -   푼 사람: 설재혁
 -   소요시간: 15분
--   아이디어: 단순 구현
+-   아이디어: 구현
 -   풀이
 ```javascript
     function solution(food) {  
