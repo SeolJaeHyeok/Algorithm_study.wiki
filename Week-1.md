@@ -71,7 +71,7 @@ function solution(k, m, score) {
 -   아이디어: 구현
 -   풀이
 ```javascript
-    function solution(food) {  
+function solution(food) {  
     let str = ''; // 정답 문자열
     const foods = food.slice(1); // 음식 개수 배열
     
