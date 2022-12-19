@@ -32,38 +32,38 @@
 -   풀이
     -   어쩌고저쩌고
 
-### 5. [문제이름](https://school.programmers.co.kr/learn/courses/30/lessons/문제번호)
+### 5. [숫자 문자열과 영단어](https://school.programmers.co.kr/learn/courses/30/lessons/81301)
 
 -   푼 사람: 신도희
--   소요시간: 5분
+-   소요시간: 10분
 -   아이디어:
 -   ## 풀이
 
-    -   ```js
-        function solution(s) {
-            let newNumber = s;
-            const numbers = [
-                "zero",
-                "one",
-                "two",
-                "three",
-                "four",
-                "five",
-                "six",
-                "seven",
-                "eight",
-                "nine",
-            ];
-            // numbers의 각 영어 단어와 인덱스가 동일
-            numbers.forEach((value, index) => {
-                // 각 영어 단어를 해당 인덱스로 변경
-                newNumber = newNumber.replaceAll(value, index);
-            });
-            // 숫자로 변경
-            var answer = Number(newNumber);
-            return answer;
-        }
-        ```
+    ```js
+    function solution(s) {
+        let newNumber = s;
+        const numbers = [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+        ];
+        // numbers의 각 영어 단어와 인덱스가 동일
+        numbers.forEach((value, index) => {
+            // 각 영어 단어를 해당 인덱스로 변경
+            newNumber = newNumber.replaceAll(value, index);
+        });
+        // 숫자로 변경
+        var answer = Number(newNumber);
+        return answer;
+    }
+    ```
 
 ### 6. [신규 아이디 추천](https://school.programmers.co.kr/learn/courses/30/lessons/72410)
 
